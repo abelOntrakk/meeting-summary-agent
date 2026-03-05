@@ -1,0 +1,35 @@
+# Secrets
+.env
+credentials.json
+token.json
+
+# Generated
+bio_cache.json
+/summary_*.html
+prompt_context.md
+
+# User config (use config.example.yaml as template)
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code
+.claude/

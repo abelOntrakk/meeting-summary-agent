@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #333; max-width: 700px; margin: 0 auto; padding: 0; background-color: #f5f5f5;">
+
+  <!-- Header -->
+  <div style="background: linear-gradient(135deg, #1a73e8, #4285f4); color: white; padding: 32px 24px; border-radius: 8px 8px 0 0;">
+    <h1 style="margin: 0; font-size: 24px; font-weight: 600;">Meeting Summary</h1>
+    <p style="margin: 8px 0 0; font-size: 16px; opacity: 0.9;">{{ period_label }}</p>
+  </div>
+
+  <div style="background: white; padding: 0; border-radius: 0 0 8px 8px;">
+
+    <!-- Overview Stats -->
+    <div style="padding: 24px; border-bottom: 1px solid #e8e8e8;">
+      <h2 style="margin: 0 0 16px; font-size: 18px; color: #1a73e8;">Overview</h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px; width: 33%;">
+            <div style="font-size: 28px; font-weight: 700; color: #1a73e8;">{{ total_meetings }}</div>
+            <div style="font-size: 12px; color: #666; margin-top: 4px;">Total Meetings</div>
+          </td>
+          <td style="width: 8px;"></td>
+          <td style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px; width: 33%;">
+            <div style="font-size: 28px; font-weight: 700; color: #1a73e8;">{{ unique_attendees }}</div>
+            <div style="font-size: 12px; color: #666; margin-top: 4px;">People Met</div>
+          </td>
+          <td style="width: 8px;"></td>
+          <td style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px; width: 33%;">
+            <div style="font-size: 16px; font-weight: 600; color: #1a73e8;">{{ busiest_day }}</div>
+            <div style="font-size: 12px; color: #666; margin-top: 4px;">Busiest Day</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Categories with Engagement Summaries -->
+    {% for category, cat_engagements in categories.items() %}
+    <div style="padding: 24px; border-bottom: 1px solid #e8e8e8;">
+      <div style="margin-bottom: 16px;">
+        <span style="display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: white; background-color: {{ category_colors.get(category, '#757575') }};">
+          {{ category }}
+        </span>
+        <span style="font-size: 13px; color: #666; margin-left: 8px;">{{ cat_engagements|sum(attribute='meetings'|length) if false else cat_engagements|map(attribute='meetings')|map('length')|sum }} meeting{{ 's' if cat_engagements|map(attribute='meetings')|map('length')|sum != 1 else '' }}</span>
+      </div>
+
+      {% for engagement in cat_engagements %}
+      <div style="margin-bottom: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid {{ category_colors.get(category, '#757575') }};">
+        <div style="font-weight: 600; font-size: 15px; margin-bottom: 8px; color: #333;">{{ engagement.entity_name }}</div>
+
+        <!-- Meeting list -->
+        <div style="margin-bottom: 8px;">
+          {% for meeting in engagement.meetings %}
+          <div style="font-size: 13px; color: #666; padding: 2px 0;">
+            {{ meeting.title }} &mdash; {{ meeting.start.strftime('%b %d, %I:%M %p') }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Engagement summary (meetings + emails combined) -->
+        {% if engagement.summary %}
+        <div style="font-size: 14px; line-height: 1.6; color: #444; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e0e0e0;">
+          {{ engagement.summary }}
+        </div>
+        {% endif %}
+
+        {% if engagement.feedback_url %}
+        <div style="margin-top: 8px; text-align: right;">
+          <a href="{{ engagement.feedback_url }}" style="font-size: 11px; color: #999; text-decoration: none;">Flag issue</a>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align: center; padding: 16px; font-size: 12px; color: #999;">
+    Generated on {{ generation_date }} by Meeting Summary Agent
+  </div>
+
+</body>
+</html>

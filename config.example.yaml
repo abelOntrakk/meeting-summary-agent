@@ -1,0 +1,30 @@
+google:
+  credentials_path: "./credentials.json"
+  token_path: "./token.json"
+
+# Your identity — used to filter out your own meetings and avoid describing your company
+user:
+  name: "Your Name"                       # your name — used for note matching (notes often use first names)
+  email_pattern: "yourname"               # local part of your email (before @), used to filter self-meetings
+  company_name: "Your Company"            # your company name — summaries won't describe what it does
+  company_domains:                        # your company's email domains
+    - "yourcompany.com"
+
+# Google Drive folder containing meeting notes (optional)
+drive:
+  folder_id: "YOUR_FOLDER_ID_HERE"
+
+claude:
+  model: "claude-sonnet-4-5-20250929"       # used for engagement summaries + rule extraction (quality-sensitive)
+  fast_model: "claude-haiku-4-5-20251001"   # used for categorization, note summaries (high volume)
+
+email:
+  subject_template: "Your Meeting Summary for {week_label}"
+
+# Feedback loop — users can flag issues via a Google Form, responses feed into future runs
+# To set up: create a Google Form with fields for month, section, and summary,
+# get the pre-fill URL and linked Sheet ID
+feedback:
+  enabled: false
+  # form_url: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?usp=pp_url&entry.FIELD1={month}&entry.FIELD2={section}&entry.FIELD3={summary}"
+  # sheet_id: "YOUR_SHEET_ID_HERE"
